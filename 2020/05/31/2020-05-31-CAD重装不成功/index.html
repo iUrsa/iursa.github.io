@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>CAD 重装不成功 · Ursa&#39;s blog</title>
+  
+  <link rel="canonical" href="https://iursa.github.io/2020/05/31/2020-05-31-CAD%E9%87%8D%E8%A3%85%E4%B8%8D%E6%88%90%E5%8A%9F/">
+  <link rel="icon" href="/favicon.png">
+  
+  <link rel="alternate" type="application/atom+xml" title="Ursa&#39;s blog" href="/atom.xml">
+  
+  <script>
+    (function () {
+      var MODES = ['system', 'light', 'dark'];
+      var root = document.documentElement;
+      var mode = 'system';
+      try {
+        var saved = localStorage.getItem('theme');
+        if (MODES.indexOf(saved) !== -1) mode = saved;
+      } catch (error) {}
+      var resolved = mode;
+      if (mode === 'system') {
+        resolved = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      }
+      root.setAttribute('data-theme', resolved);
+      root.setAttribute('data-theme-mode', mode);
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/main.css">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body class="layout-post" data-captions="true">
+  <header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-title" href="/">Ursa&#39;s blog</a>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="配色模式：跟随系统，点击切换" title="配色模式：跟随系统（点击切换）" data-mode="system">
+      <svg class="theme-icon theme-icon--system" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+        <path d="M8 20h8M12 16v4"></path>
+      </svg>
+      <svg class="theme-icon theme-icon--light" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+      </svg>
+      <svg class="theme-icon theme-icon--dark" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2z"></path>
+      </svg>
+    </button>
+    <nav class="site-nav" aria-label="主导航">
+      <ul>
+        
+        <li>
+          <a href="/">首页</a>
+        </li>
+        
+        <li>
+          <a href="/about/">关于</a>
+        </li>
+        
+        <li>
+          <a href="https://github.com/iUrsa" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </li>
+        
+        <li>
+          <a href="/atom.xml">RSS</a>
+        </li>
+        
+      </ul>
+    </nav>
+  </div>
+</header>
+
+  <main id="main" class="site-main" role="main">
+    <div class="post-layout">
+  <details class="post-toc-inline" hidden>
+    <summary class="post-toc-inline__summary">目录</summary>
+    <nav class="post-toc-inline__nav" aria-label="文章目录"></nav>
+  </details>
+  <article class="post">
+    <header class="post-header">
+      <h1 class="post-title">CAD 重装不成功</h1>
+      <time class="post-meta" datetime="2020-05-30T16:00:00.000Z">2020-05-31</time>
+    </header>
+    <div class="post-content">
+      <html><head></head><body><h1 id="本文旨在介绍及解决-Autodesk-CAD-安装问题"><a href="#本文旨在介绍及解决-Autodesk-CAD-安装问题" class="headerlink" title="本文旨在介绍及解决 Autodesk CAD 安装问题"></a> 本文旨在介绍及解决 Autodesk CAD 安装问题</h1><h2 id="安装"><a href="#安装" class="headerlink" title="安装"></a> 安装</h2><p> <em>众所周知，CAD 的安装很简单</em></p>
+<h2 id="重装"><a href="#重装" class="headerlink" title="重装"></a> 重装</h2><p><strong>咳咳~ 我们来重装 CAD</strong></p>
+<h3 id="首先呢我们要删除CAD的组件"><a href="#首先呢我们要删除CAD的组件" class="headerlink" title="首先呢我们要删除CAD的组件"></a> 首先呢我们要删除 CAD 的组件</h3><p>1 在控制面板中卸载 Autodesk CAD 相关程序<br><img src="/images/images.png" alt="控制面板截图"></p>
+<ul>
+<li>请在如下路径删除 Autodesk 文件夹</li>
+</ul>
+<figure class="highlight bash" data-language-label="bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">C:\Program Files\Autodesk</span><br><span class="line">C:\Program Files(x86)\Autodesk</span><br><span class="line">C:\programData\Autodesk</span><br></pre></td></tr></tbody></table></figure>
+<ul>
+<li>notes:*<br>1 如出现权限不够，请更改文件夹权限再进行删除<br>2 如觉得以上改权限操作麻烦，可进入 PE 系统进行整它（简单了当，完事</li>
+</ul>
+</body></html>
+    </div>
+    
+    <nav class="post-nav" aria-label="文章翻页">
+      
+      <a class="post-nav__link post-nav__link--newer" href="/2020/06/05/%E9%87%8D%E8%A3%85CAD/" rel="prev">
+        <span class="post-nav__label">← 较新文章</span>
+        <span class="post-nav__title">重装 CAD</span>
+      </a>
+      
+      
+      <a class="post-nav__link post-nav__link--older" href="/2020/05/24/Java/" rel="next">
+        <span class="post-nav__label">较旧文章 →</span>
+        <span class="post-nav__title">Java</span>
+      </a>
+      
+    </nav>
+    
+  </article>
+  <aside class="post-toc" hidden aria-label="文章目录">
+    <nav class="post-toc__nav">
+      <p class="post-toc__title">目录</p>
+    </nav>
+  </aside>
+</div>
+
+  </main>
+  <footer class="site-footer">
+  <div class="site-footer__inner">
+    <p class="site-footer__poem" aria-live="polite"></p>
+    <p class="site-footer__copyright">© 2020-2026 Ursa&#39;s blog</p>
+    <p class="site-footer__credit">Powered by <a href="https://hexo.io/" target="_blank" rel="noopener noreferrer">Hexo</a> and <a href="https://github.com/iUrsa/hexo-theme-lotus-stem" target="_blank" rel="noopener noreferrer">lotus-stem</a></p>
+  </div>
+</footer>
+
+  <script src="/js/theme.js" defer></script>
+</body>
+</html>

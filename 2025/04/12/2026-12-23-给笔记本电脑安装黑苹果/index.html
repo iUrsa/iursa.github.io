@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>在笔记本电脑上 Hackintosh—— 安装黑苹果 · Ursa&#39;s blog</title>
+  
+  <link rel="canonical" href="https://iursa.github.io/2025/04/12/2026-12-23-%E7%BB%99%E7%AC%94%E8%AE%B0%E6%9C%AC%E7%94%B5%E8%84%91%E5%AE%89%E8%A3%85%E9%BB%91%E8%8B%B9%E6%9E%9C/">
+  <link rel="icon" href="/favicon.png">
+  
+  <link rel="alternate" type="application/atom+xml" title="Ursa&#39;s blog" href="/atom.xml">
+  
+  <script>
+    (function () {
+      var MODES = ['system', 'light', 'dark'];
+      var root = document.documentElement;
+      var mode = 'system';
+      try {
+        var saved = localStorage.getItem('theme');
+        if (MODES.indexOf(saved) !== -1) mode = saved;
+      } catch (error) {}
+      var resolved = mode;
+      if (mode === 'system') {
+        resolved = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      }
+      root.setAttribute('data-theme', resolved);
+      root.setAttribute('data-theme-mode', mode);
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/main.css">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body class="layout-post" data-captions="true">
+  <header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-title" href="/">Ursa&#39;s blog</a>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="配色模式：跟随系统，点击切换" title="配色模式：跟随系统（点击切换）" data-mode="system">
+      <svg class="theme-icon theme-icon--system" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+        <path d="M8 20h8M12 16v4"></path>
+      </svg>
+      <svg class="theme-icon theme-icon--light" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+      </svg>
+      <svg class="theme-icon theme-icon--dark" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2z"></path>
+      </svg>
+    </button>
+    <nav class="site-nav" aria-label="主导航">
+      <ul>
+        
+        <li>
+          <a href="/">首页</a>
+        </li>
+        
+        <li>
+          <a href="/about/">关于</a>
+        </li>
+        
+        <li>
+          <a href="https://github.com/iUrsa" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </li>
+        
+        <li>
+          <a href="/atom.xml">RSS</a>
+        </li>
+        
+      </ul>
+    </nav>
+  </div>
+</header>
+
+  <main id="main" class="site-main" role="main">
+    <div class="post-layout">
+  <details class="post-toc-inline" hidden>
+    <summary class="post-toc-inline__summary">目录</summary>
+    <nav class="post-toc-inline__nav" aria-label="文章目录"></nav>
+  </details>
+  <article class="post">
+    <header class="post-header">
+      <h1 class="post-title">在笔记本电脑上 Hackintosh—— 安装黑苹果</h1>
+      <time class="post-meta" datetime="2025-04-12T14:57:49.000Z">2025-04-12</time>
+    </header>
+    <div class="post-content">
+      <html><head></head><body><blockquote>
+<p>折腾，<strong>本文档所述步骤均在 Windows 系统实施</strong><br>折腾，<strong>本文档所述步骤均在 Windows 系统实施</strong><br>折腾，<strong>本文档所述步骤均在 Windows 系统实施</strong><br>当你看到这篇文章时，我的第二台黑苹果笔记本 —— <a target="_blank" rel="noopener" href="https://github.com/iUrsa/OC-EFI-for-XiaoXin-Pro-16IHU-2021">联想小新 16Pro 2021 intel 版本 EFI</a> 已经点亮了。</p>
+</blockquote>
+<p>本文记录了我初次配置 EFI 的不全过程，因为是去年配置的，今年才将文章补齐，大部分修补过程已经在文章中省略。<br>自从更换 CPU 后，电脑的运行速度明显能跟上手速了，然后就开始了一顿折腾，起初是在 Windows 下的 VM 里面安装了 macOS，使用体验不是很好，然后想着给本机安装 macOS。</p>
+<h2 id="使用到的指导文档"><a href="#使用到的指导文档" class="headerlink" title="使用到的指导文档"></a> 使用到的指导文档</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://dortania.github.io/OpenCore-Install-Guide/">Dortania's OpenCore Install Guide</a>，官方指导文档，纯英文；</li>
+<li><a target="_blank" rel="noopener" href="https://sumingyd.github.io/OpenCore-Install-Guide/">OpenCore 的安装指南（推荐）</a>，Fork 的官方文档，翻译为中文简体便于阅读；</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/sqlsec/Hackintosh"><del>国光的黑苹果安装教程：手把手教你配置 OpenCore</del></a>，该项目不再维护；</li>
+<li><a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1yq4y1o7cT/?spm_id_from=333.337.search-card.all.click">视频链接：国光的黑苹果安装教程：手把手教你配置 OpenCore</a>，上面的项目不再维护，但是国光酱发布在 B 站上的视频也讲了很多细节；</li>
+<li><a target="_blank" rel="noopener" href="https://www.kancloud.cn/chandler/mac_os/482278#SSDTDSDT_9">给笔记本的 DSDT / SSDTs 打补丁</a>，定制 DSDT / SSDTs 部分，可以看这个指南；</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/daliansky/Hackintosh">daliansky / Hackintosh，EFI 文件大合集</a>，仓库收集了 <code>intel</code> 和 <code>AMD</code> 平台的大多数 <u>台式机 &amp; 笔记本</u> 机型。</li>
+</ul>
+<h2 id="本机硬件信息查询"><a href="#本机硬件信息查询" class="headerlink" title="本机硬件信息查询"></a> 本机硬件信息查询</h2><p>使用 <a target="_blank" rel="noopener" href="https://www.aida64.com/downloads"><strong>AIDA64</strong></a> / <strong>设备管理器</strong> 查询主要硬件信息，本机信息如下：</p>
+<table>
+<thead>
+<tr>
+<th>硬件名称</th>
+<th>本机信息</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>主板</td>
+<td>Clevo W65xKK1_KJ1</td>
+</tr>
+<tr>
+<td>芯片组</td>
+<td>Intel H170（部分软件识别为 100 Series / C230）</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>i3-9100</td>
+</tr>
+<tr>
+<td>iGPU</td>
+<td>UHD630</td>
+</tr>
+<tr>
+<td>dGPU</td>
+<td>GTX1050（未驱动）</td>
+</tr>
+<tr>
+<td>Wi-Fi 网卡</td>
+<td>Intel® Dual Band Wireless-AC 3168</td>
+</tr>
+<tr>
+<td>有线网卡</td>
+<td>Realtek RTL8111 / 8168 千兆网卡</td>
+</tr>
+<tr>
+<td>声卡</td>
+<td>Realtek ALC269</td>
+</tr>
+<tr>
+<td>内存</td>
+<td>8GB DDR4 2133MHz * 2</td>
+</tr>
+<tr>
+<td>键盘 / 触控板</td>
+<td>内建</td>
+</tr>
+</tbody></table>
+<h2 id="配置自己的EFI"><a href="#配置自己的EFI" class="headerlink" title="配置自己的EFI"></a> 配置自己的 EFI</h2><blockquote>
+<p>众所周知，网上能搜索到很多针对某机型的 EFI 文件，但为了折腾才折腾，重在体验 <strong>黑</strong> 的过程，<br>所以针对本机定制自己的 EFI 吧。</p>
+</blockquote>
+<h3 id="需要下载-安装的文件-程序"><a href="#需要下载-安装的文件-程序" class="headerlink" title="需要下载/安装的文件&amp;程序"></a> 需要下载 / 安装的文件 &amp; 程序</h3><ul>
+<li><a target="_blank" rel="noopener" href="https://www.python.org/downloads/">Python3</a>，给下载恢复镜像文件提供环境</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/ic005k/OCAuxiliaryTools">OCAT（推荐）</a> / <a target="_blank" rel="noopener" href="https://github.com/corpnewt/ProperTree">ProperTree</a>，<code>config.plist</code> 文件编辑器</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/acidanthera/OpenCorePkg/releases">OpenCorePkg</a></li>
+<li>BaseSystem.dmg 和 BaseSystem.chunklist<ul>
+<li>使用 <code>macrecovery</code> 下载恢复镜像文件<br> 转到路径 <code>OpenCorePkg/Utilities/Utilities/macrecovery/</code>，单击当前文件夹路径的空白处，输入 <code>cmd</code>，然后回车，在当前目录中打开命令提示符，根据你想要的 macOS 版本运行以下其中之一，如果命令 <code>py</code> 不可用，就换成 <code>python</code> 或 <code>python3</code></li>
+</ul>
+  <figure class="highlight dos"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> /d C:\OpenCorePkg\Utilities\macrecovery</span><br><span class="line"><span class="comment"></span></span><br><span class="line"><span class="comment">rem Lion 10.7</span></span><br><span class="line">py macrecovery.py -b Mac-<span class="number">2</span>E6FAB96566FE58C -m <span class="number">00000000000</span>F25Y00 download</span><br><span class="line"><span class="comment"></span></span><br><span class="line"><span class="comment">rem Mountain Lion 10.8</span></span><br><span class="line">py macrecovery.py -b Mac-<span class="number">7</span>DF2A3B5E5D671ED -m <span class="number">00000000000</span>F65100 download</span><br><span class="line"><span class="comment"></span></span><br><span class="line"><span class="comment">rem Mavericks 10.9</span></span><br><span class="line">py macrecovery.py -b Mac-F60DEB81FF30ACF6 -m <span class="number">00000000000</span>FNN100 download</span><br><span class="line"><span class="comment"></span></span><br><span class="line"><span class="comment">rem Yosemite 10.10</span></span><br><span class="line">py macrecovery.py -b Mac-E43C1C25D4880AD6 -m <span class="number">00000000000</span>GDVW00 download</span><br><span class="line"><span class="comment"></span></span><br><span class="line"><span class="comment">rem El Capitan 10.11</span></span><br><span class="line">py macrecovery.py -b Mac-FFE5EF870D7BA81A -m <span class="number">00000000000</span>GQRX00 download</span><br><span class="line"><span class="comment"></span></span><br><span class="line"><span class="comment">rem Sierra 10.12</span></span><br><span class="line">py macrecovery.py -b Mac-<span class="number">77</span>F17D7DA9285301 -m <span class="number">00000000000</span>J0DX00 download</span><br><span class="line"><span class="comment"></span></span><br><span class="line"><span class="comment">rem High Sierra 10.13</span></span><br><span class="line">py macrecovery.py -b Mac-<span class="number">7</span>BA5B2D9E42DDD94 -m <span class="number">00000000000</span>J80300 download</span><br><span class="line"><span class="comment"></span></span><br><span class="line"><span class="comment">rem Mojave 10.14</span></span><br><span class="line">py macrecovery.py -b Mac-<span class="number">7</span>BA5B2DFE22DDD8C -m <span class="number">00000000000</span>KXPG00 download</span><br><span class="line"><span class="comment"></span></span><br><span class="line"><span class="comment">rem Catalina 10.15</span></span><br><span class="line">py macrecovery.py -b Mac-CFF7D910A743CAAF -m <span class="number">00000000000</span>PHCD00 download</span><br><span class="line"><span class="comment"></span></span><br><span class="line"><span class="comment">rem Big Sur 11</span></span><br><span class="line">py macrecovery.py -b Mac-<span class="number">00</span>BE6ED71E35EB86 -m <span class="number">00000000000000000</span> download</span><br><span class="line"><span class="comment"></span></span><br><span class="line"><span class="comment">rem Monterey 12</span></span><br><span class="line">py macrecovery.py -b Mac-<span class="number">2</span>BD1B31983FE1663 -m <span class="number">00000000000000000</span> download</span><br><span class="line"><span class="comment"></span></span><br><span class="line"><span class="comment">rem Ventura 13</span></span><br><span class="line">py macrecovery.py -b Mac-B4831CEBD52A0C4C -m <span class="number">00000000000000000</span> download</span><br><span class="line"><span class="comment"></span></span><br><span class="line"><span class="comment">rem Sonoma 14</span></span><br><span class="line">py macrecovery.py -b Mac-<span class="number">827</span>FAC58A8FDFA22 -m <span class="number">00000000000000000</span> download</span><br><span class="line"><span class="comment"></span></span><br><span class="line"><span class="comment">rem Sequoia 15</span></span><br><span class="line">py macrecovery.py -b Mac-<span class="number">7</span>BA5B2D9E42DDD94 -m <span class="number">00000000000000000</span> download</span><br><span class="line"><span class="comment"></span></span><br><span class="line"><span class="comment">rem Tahoe 26</span></span><br><span class="line">py macrecovery.py -b Mac-CFF7D910A743CAAF -m <span class="number">00000000000000000</span> download</span><br><span class="line"><span class="comment"></span></span><br><span class="line"><span class="comment">rem 当前最新 Recovery</span></span><br><span class="line">py macrecovery.py -b Mac-CFF7D910A743CAAF -m <span class="number">00000000000000000</span> -os latest download</span><br><span class="line"><span class="comment"></span></span><br><span class="line"><span class="comment">rem Apple Diagnostics</span></span><br><span class="line">py macrecovery.py -b Mac-<span class="number">7</span>BA5B2D9E42DDD94 -m <span class="number">00000000000000000</span> -diag download</span><br><span class="line"></span><br></pre></td></tr></tbody></table></figure></li>
+</ul>
+<h3 id="其他的必要文件"><a href="#其他的必要文件" class="headerlink" title="其他的必要文件"></a> 其他的必要文件</h3><p>根据 <a target="_blank" rel="noopener" href="https://dortania.github.io/OpenCore-Install-Guide/ktext.html#firmware-drivers">官方文档</a> / <a target="_blank" rel="noopener" href="https://sumingyd.github.io/OpenCore-Install-Guide/ktext.html#%E5%9B%BA%E4%BB%B6%E9%A9%B1%E5%8A%A8">中文文档</a> 收集所需的文件</p>
+<ul>
+<li>ACPI</li>
+<li>Drivers<ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/acidanthera/OcBinaryData/blob/master/Drivers/HfsPlus.efi">OpenHfsPlus.efi</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/acidanthera/OpenCorePkg/releases">OpenRuntime.efi</a>，文件路径 <code>/OpenCorePkg/X64/EFI/OC/Drivers/OpenRuntime.efi</code></li>
+</ul>
+</li>
+<li>Kexts<ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/acidanthera/Lilu">Lilu.kext/</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/acidanthera/VirtualSMC">VirtualSMC.kext/</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/acidanthera/WhateverGreen">WhateverGreen.kext/</a> / <a target="_blank" rel="noopener" href="https://github.com/b00t0x/WhateverXe">WhateverXe.kext/</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="设置config-plist文件"><a href="#设置config-plist文件" class="headerlink" title="设置config.plist文件"></a> 设置 <code>config.plist</code> 文件</h3><ul>
+<li><a target="_blank" rel="noopener" href="https://dortania.github.io/OpenCore-Install-Guide/config.plist/">config.plist Setup</a></li>
+<li><a target="_blank" rel="noopener" href="https://sumingyd.github.io/OpenCore-Install-Guide/config.plist/#%E5%88%9B%E5%BB%BA%E4%BD%A0%E7%9A%84-config-plist">设置 config.plist</a></li>
+</ul>
+<h2 id="制作启动U盘"><a href="#制作启动U盘" class="headerlink" title="制作启动U盘"></a> 制作启动 U 盘</h2><p>准备一个 U 盘</p>
+<ul>
+<li>容量大于 4GB</li>
+<li>格式化为 <code>FAT32</code></li>
+</ul>
+<p>参照以上 <a href="#需要下载-安装的文件-程序">文档</a> /步骤进行文件收集，并且修改必要的 <code>config.plist</code> 内容之后，将下载的 <code>com.apple.recovery.boot/</code> 以及配置好的 <code>EFI</code> 文件夹复制到 U 盘根目录，完整的 U 盘结构如下：</p>
+<figure class="highlight nix"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><span class="line"><span class="operator">/</span>Volumes<span class="operator">/</span>USB<span class="symbol">/</span>                         <span class="comment"># U盘根目录</span></span><br><span class="line">├── com.apple.recovery.boot<span class="symbol">/</span>          <span class="comment"># Recovery 环境</span></span><br><span class="line">│   ├── BaseSystem.dmg</span><br><span class="line">│   └── BaseSystem.chunklist</span><br><span class="line">└── EFI<span class="symbol">/</span>                              <span class="comment"># OpenCore 引导目录（与上面并列）</span></span><br><span class="line">    ├── BOOT<span class="symbol">/</span></span><br><span class="line">    │   └── BOOTx64.efi               <span class="comment"># 引导入口</span></span><br><span class="line">    └── OC<span class="symbol">/</span></span><br><span class="line">        ├── ACPI<span class="symbol">/</span></span><br><span class="line">        │   ├── SSDT-PLUG.aml         <span class="comment"># 示例</span></span><br><span class="line">        │   ├── SSDT-EC-USBX.aml      <span class="comment"># 示例</span></span><br><span class="line">        │   └── ...</span><br><span class="line">        ├── Drivers<span class="symbol">/</span></span><br><span class="line">        │   ├── OpenHfsPlus.efi       <span class="comment"># 示例：读取 HFS+ Recovery</span></span><br><span class="line">        │   ├── OpenRuntime.efi       <span class="comment"># 示例</span></span><br><span class="line">        │   └── ...</span><br><span class="line">        ├── Kexts<span class="symbol">/</span></span><br><span class="line">        │   ├── Lilu.kext<span class="symbol">/</span>            <span class="comment"># 示例</span></span><br><span class="line">        │   ├── VirtualSMC.kext<span class="symbol">/</span>      <span class="comment"># 示例</span></span><br><span class="line">        │   ├── WhateverGreen.kext<span class="symbol">/</span>   <span class="comment"># 示例</span></span><br><span class="line">        │   └── ...</span><br><span class="line">        ├── Resources<span class="symbol">/</span></span><br><span class="line">        │   ├── Audio<span class="symbol">/</span></span><br><span class="line">        │   ├── Font<span class="symbol">/</span></span><br><span class="line">        │   ├── Image<span class="symbol">/</span></span><br><span class="line">        │   └── Label<span class="symbol">/</span></span><br><span class="line">        ├── Tools<span class="symbol">/</span></span><br><span class="line">        │   ├── OpenShell.efi         <span class="comment"># 示例</span></span><br><span class="line">        │   └── ...</span><br><span class="line">        ├── OpenCore.efi              <span class="comment"># OpenCore 核心</span></span><br><span class="line">        ├── config.plist              <span class="comment"># 核心配置</span></span><br><span class="line">        └── opencore-YYYY-MM-DD-HHMMSS.txt  <span class="comment"># 日志文件，初次配置不会有这个</span></span><br></pre></td></tr></tbody></table></figure>
+
+<p>经过以上繁琐而有趣的过程，终于完成了 EFI 文件的配置，希望你的黑苹果稳定且流畅地运行。</p>
+<h2 id="进入macOS恢复界面"><a href="#进入macOS恢复界面" class="headerlink" title="进入macOS恢复界面"></a> 进入 macOS 恢复界面</h2><p>将做好的 U 盘保持与电脑连接，然后重启电脑，一直点按 F2 / F12（具体按键请查询主板设定），等待电脑显示启动列表，选择你的 U 盘对应的那个选项，后续步骤请移步 <a target="_blank" rel="noopener" href="https://dortania.github.io/OpenCore-Install-Guide/">官方文档</a>。</p>
+<p>我的机型使用 <a target="_blank" rel="noopener" href="https://github.com/iursa">这个 EFI</a></p>
+</body></html>
+    </div>
+    
+    <nav class="post-nav" aria-label="文章翻页">
+      
+      <a class="post-nav__link post-nav__link--newer" href="/2025/12/31/2025-12-31-2025%E5%B9%B4/" rel="prev">
+        <span class="post-nav__label">← 较新文章</span>
+        <span class="post-nav__title">2025 年</span>
+      </a>
+      
+      
+      <a class="post-nav__link post-nav__link--older" href="/2025/02/28/2026-12-23-%E7%BB%99%E7%AC%94%E8%AE%B0%E6%9C%AC%E7%94%B5%E8%84%91%E6%9B%B4%E6%8D%A2CPU/" rel="next">
+        <span class="post-nav__label">较旧文章 →</span>
+        <span class="post-nav__title">给笔记本电脑更换 CPU</span>
+      </a>
+      
+    </nav>
+    
+  </article>
+  <aside class="post-toc" hidden aria-label="文章目录">
+    <nav class="post-toc__nav">
+      <p class="post-toc__title">目录</p>
+    </nav>
+  </aside>
+</div>
+
+  </main>
+  <footer class="site-footer">
+  <div class="site-footer__inner">
+    <p class="site-footer__poem" aria-live="polite"></p>
+    <p class="site-footer__copyright">© 2020-2026 Ursa&#39;s blog</p>
+    <p class="site-footer__credit">Powered by <a href="https://hexo.io/" target="_blank" rel="noopener noreferrer">Hexo</a> and <a href="https://github.com/iUrsa/hexo-theme-lotus-stem" target="_blank" rel="noopener noreferrer">lotus-stem</a></p>
+  </div>
+</footer>
+
+  <script src="/js/theme.js" defer></script>
+</body>
+</html>

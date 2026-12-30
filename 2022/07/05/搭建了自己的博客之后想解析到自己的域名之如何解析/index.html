@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>将 GitHub 博客解析到自己的域名 · Ursa&#39;s blog</title>
+  
+  <link rel="canonical" href="https://iursa.github.io/2022/07/05/%E6%90%AD%E5%BB%BA%E4%BA%86%E8%87%AA%E5%B7%B1%E7%9A%84%E5%8D%9A%E5%AE%A2%E4%B9%8B%E5%90%8E%E6%83%B3%E8%A7%A3%E6%9E%90%E5%88%B0%E8%87%AA%E5%B7%B1%E7%9A%84%E5%9F%9F%E5%90%8D%E4%B9%8B%E5%A6%82%E4%BD%95%E8%A7%A3%E6%9E%90/">
+  <link rel="icon" href="/favicon.png">
+  
+  <link rel="alternate" type="application/atom+xml" title="Ursa&#39;s blog" href="/atom.xml">
+  
+  <script>
+    (function () {
+      var MODES = ['system', 'light', 'dark'];
+      var root = document.documentElement;
+      var mode = 'system';
+      try {
+        var saved = localStorage.getItem('theme');
+        if (MODES.indexOf(saved) !== -1) mode = saved;
+      } catch (error) {}
+      var resolved = mode;
+      if (mode === 'system') {
+        resolved = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      }
+      root.setAttribute('data-theme', resolved);
+      root.setAttribute('data-theme-mode', mode);
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/main.css">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body class="layout-post" data-captions="true">
+  <header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-title" href="/">Ursa&#39;s blog</a>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="配色模式：跟随系统，点击切换" title="配色模式：跟随系统（点击切换）" data-mode="system">
+      <svg class="theme-icon theme-icon--system" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+        <path d="M8 20h8M12 16v4"></path>
+      </svg>
+      <svg class="theme-icon theme-icon--light" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+      </svg>
+      <svg class="theme-icon theme-icon--dark" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2z"></path>
+      </svg>
+    </button>
+    <nav class="site-nav" aria-label="主导航">
+      <ul>
+        
+        <li>
+          <a href="/">首页</a>
+        </li>
+        
+        <li>
+          <a href="/about/">关于</a>
+        </li>
+        
+        <li>
+          <a href="https://github.com/iUrsa" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </li>
+        
+        <li>
+          <a href="/atom.xml">RSS</a>
+        </li>
+        
+      </ul>
+    </nav>
+  </div>
+</header>
+
+  <main id="main" class="site-main" role="main">
+    <div class="post-layout">
+  <details class="post-toc-inline" hidden>
+    <summary class="post-toc-inline__summary">目录</summary>
+    <nav class="post-toc-inline__nav" aria-label="文章目录"></nav>
+  </details>
+  <article class="post">
+    <header class="post-header">
+      <h1 class="post-title">将 GitHub 博客解析到自己的域名</h1>
+      <time class="post-meta" datetime="2022-07-04T16:00:00.000Z">2022-07-05</time>
+    </header>
+    <div class="post-content">
+      <html><head></head><body><blockquote>
+<p>参照之前发的 <a href="/2020/05/13/GitHub-Hexo-%E6%90%AD%E5%BB%BA%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2/">GitHub-Hexo- 搭建个人博客</a> 白嫖 <a target="_blank" rel="noopener" href="https://github.com/"><code>Github</code></a> 作为服务器，使用 <a target="_blank" rel="noopener" href="https://hexo.io/"><code>Hexo</code></a> 构建自己的博客。</p>
+<p>博客搭建完成之后，博主一直卡在如何将博客解析到自己的域名。</p>
+<p>其实早在 2020 年，买了自己的域名：<code>16474124.xyz</code>，但是一直没用起来。</p>
+<p>就在本周六真闲的蛋疼，继续搞了一下，将博客解析到了自己的域名上，方法如下。</p>
+</blockquote>
+<h2 id="添加CNAME文件"><a href="#添加CNAME文件" class="headerlink" title="添加CNAME文件"></a> 添加 CNAME 文件</h2><ol>
+<li>已经使用 Github + Hexo 搭建好了自己的博客。（先决条件）</li>
+<li>在 Github 自己的博客仓库里新建一个 <code>CNAME</code> 文件</li>
+</ol>
+<p><img src="/images/20220705/1.PNG" alt="创建CNAME文件"></p>
+<ol start="3">
+<li>编辑 <code>CNAME</code> 文件，文件内写入要绑定的域名，不能含有 <code>http://</code> 和 <code>www</code></li>
+</ol>
+<p><img src="/images/20220705/2.PNG" alt="编辑CNAME文件"></p>
+<ol start="4">
+<li>进入博客所在仓库，点击 <code>Settings - Pages</code> 将会看到如图所示</li>
+</ol>
+<p><img src="/images/20220705/3.PNG" alt="Settings-Pages"></p>
+<p>说明此「服务器」已经关联到你的域名了。</p>
+<h2 id="添加域名解析"><a href="#添加域名解析" class="headerlink" title="添加域名解析"></a> 添加域名解析</h2><ol>
+<li>在 <code>CMD</code> 窗口 <code>ping</code> 出你的服务器的 IP，方法及实例图如下：</li>
+</ol>
+<figure class="highlight bash" data-language-label="bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># ping &lt;YourName&gt;.github.io</span></span><br><span class="line">ping iursa.github.io    <span class="comment"># iursa 是我的用户名</span></span><br></pre></td></tr></tbody></table></figure>
+
+<p><img src="/images/20220705/4.PNG" alt="获取IP"></p>
+<p><del>记住马赛克压住的 IP</del> 任何人都可以使用 <code>ping</code> 命令。</p>
+<ol start="2">
+<li>修改域名解析记录<br>添加两个 <code>A记录</code>，主机记录分别为 <code>www</code> 和 <code>@</code>，如图</li>
+</ol>
+<p><img src="/images/20220705/5.PNG" alt="域名管理页面添加记录"></p>
+<h2 id="解析成功"><a href="#解析成功" class="headerlink" title="解析成功"></a> 解析成功</h2><p>如图，以目标域名访问测试：</p>
+<p><img src="/images/20220705/6.PNG" alt="解析完成"></p>
+<p>最后，该 Sleeppppp 了，睡醒在更如何完美解决每次推送之后 <code>Hexo g -d</code> 无法解析问题。</p>
+</body></html>
+    </div>
+    
+    <nav class="post-nav" aria-label="文章翻页">
+      
+      <a class="post-nav__link post-nav__link--newer" href="/2024/06/12/2024/" rel="prev">
+        <span class="post-nav__label">← 较新文章</span>
+        <span class="post-nav__title">2024</span>
+      </a>
+      
+      
+      <a class="post-nav__link post-nav__link--older" href="/2022/02/27/%E4%BB%8A%E5%A4%A9%E5%BC%80%E5%A7%8B%E5%AD%A6%E4%B9%A0VBA/" rel="next">
+        <span class="post-nav__label">较旧文章 →</span>
+        <span class="post-nav__title">今天开始学习 VBA</span>
+      </a>
+      
+    </nav>
+    
+  </article>
+  <aside class="post-toc" hidden aria-label="文章目录">
+    <nav class="post-toc__nav">
+      <p class="post-toc__title">目录</p>
+    </nav>
+  </aside>
+</div>
+
+  </main>
+  <footer class="site-footer">
+  <div class="site-footer__inner">
+    <p class="site-footer__poem" aria-live="polite"></p>
+    <p class="site-footer__copyright">© 2020-2026 Ursa&#39;s blog</p>
+    <p class="site-footer__credit">Powered by <a href="https://hexo.io/" target="_blank" rel="noopener noreferrer">Hexo</a> and <a href="https://github.com/iUrsa/hexo-theme-lotus-stem" target="_blank" rel="noopener noreferrer">lotus-stem</a></p>
+  </div>
+</footer>
+
+  <script src="/js/theme.js" defer></script>
+</body>
+</html>
